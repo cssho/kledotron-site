@@ -9,7 +9,9 @@ const movies = [...document.querySelectorAll('.movie')].map(box => ({
 }));
 
 const show = m => {
-  m.play.textContent = m.video.paused ? m.play.dataset.resume : m.play.dataset.pause;
+  m.play.classList.toggle('paused', m.video.paused);
+  m.play.title = m.video.paused ? m.play.dataset.resume : m.play.dataset.pause;
+  m.play.setAttribute('aria-label', m.play.title);
   m.sound?.setAttribute('aria-pressed', String(!m.video.muted));
 };
 const update = m => {

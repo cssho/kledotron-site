@@ -30,7 +30,8 @@ section{padding-block:clamp(3rem,6vw,4.5rem)}
 video{display:block;width:100%;height:auto;background:#000}
 .movie{position:relative}
 .keys{position:absolute;right:.75rem;bottom:.75rem;display:flex;gap:.5rem}
-.keys button{font:inherit;font-size:.9375rem;color:#fff;background:#000b;border:1px solid #666;border-radius:10px;min-height:2.75rem;padding:0 1rem;cursor:pointer}
+.keys button{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;color:#fff;background:#000b;border:1px solid #666;border-radius:10px;cursor:pointer}
+.keys [hidden],.paused .if-playing,button:not(.paused)>.if-paused,[aria-pressed=true]>.if-off,[aria-pressed=false]>.if-on{display:none}
 .keys button:hover{border-color:#fff}
 .keys button:focus-visible{outline:2px solid var(--world);outline-offset:2px}
 .keys [aria-pressed=true]{background:#fff;color:#000}
